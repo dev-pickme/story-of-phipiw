@@ -121,6 +121,11 @@ button.red { background: var(--love); color: var(--white); }
 .pause-menu .panel { width: min(70%, 360px); text-align: center; }
 .pause-menu label { display: block; margin: 8px 0; font-size: 18px; }
 .pause-menu input { width: 75%; accent-color: var(--love); }
+.pause-menu .button-row { display: grid; grid-template-columns: 1fr 1fr; }
+.pause-menu .reset-game { grid-column: 1 / -1; }
+.minigame-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.minigame-top .hint { flex: 1; }
+.mini-exit { font-size: 7px; padding: 7px 9px; white-space: nowrap; }
 .debug { position: absolute; z-index: 14; left: 4px; bottom: 26px; max-height: 55%; overflow: auto; padding: 5px; border: 3px solid var(--ink); background: var(--white); font-size: 12px; }
 .debug button { margin: 2px; padding: 4px; font-size: 6px; }
 .shake { animation: shake .25s steps(2); }

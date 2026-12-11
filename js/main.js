@@ -107,7 +107,7 @@ function openPauseMenu() {
   const settings = getAudioSettings();
   const pause = document.createElement('div');
   pause.className = 'pause-menu';
-  pause.innerHTML = `<div class="panel"><h2>JEDA</h2><label for="voice-volume">Suara Bicara · ${Math.round(settings.voiceVolume * 100)}%</label><input id="voice-volume" type="range" min="0" max="100" value="${Math.round(settings.voiceVolume * 100)}"><div class="button-row"><button class="resume green">LANJUTKAN</button><button class="pause-mute secondary">${settings.muted ? 'AKTIFKAN SUARA' : 'MATIKAN SUARA'}</button></div></div>`;
+  pause.innerHTML = `<div class="panel"><h2>PENGATURAN</h2><label for="voice-volume">Suara Bicara · ${Math.round(settings.voiceVolume * 100)}%</label><input id="voice-volume" type="range" min="0" max="100" value="${Math.round(settings.voiceVolume * 100)}"><div class="button-row"><button class="resume green">LANJUTKAN</button><button class="pause-mute secondary">${settings.muted ? 'AKTIFKAN SUARA' : 'MATIKAN SUARA'}</button><button class="reset-game red">ULANG DARI AWAL</button></div></div>`;
   game.append(pause);
   const range = pause.querySelector('#voice-volume');
   range.oninput = () => {
@@ -126,6 +126,12 @@ function openPauseMenu() {
     setMuted(!getAudioSettings().muted);
     updateMuteButtons();
     pause.querySelector('.pause-mute').textContent = getAudioSettings().muted ? 'AKTIFKAN SUARA' : 'MATIKAN SUARA';
+  };
+  pause.querySelector('.reset-game').onclick = () => {
+    if (!confirm('Hapus progres dan mulai cerita dari awal?')) return;
+    pause.remove();
+    manualPaused = false;
+    startNew();
   };
 }
 document.querySelector('#pause-button').addEventListener('click', openPauseMenu);
@@ -338,8 +344,9 @@ function runGame(gameName) {
   state.phase = 'minigame';
   persist();
   showCountdown(gameName, () => {
-    if (gameName === 'running') miniCleanup = startRunning(host, { character: state.character, month: state.month, onFinish: amount => onMiniResult(gameName, amount) });
-    else miniCleanup = startEating(host, { character: state.character, month: state.month, onFinish: amount => onMiniResult(gameName, amount) });
+    const onExit = () => { stopTimers(); state.phase = 'saturday'; persist(); renderSaturday(); };
+    if (gameName === 'running') miniCleanup = startRunning(host, { character: state.character, month: state.month, onFinish: amount => onMiniResult(gameName, amount), onExit });
+    else miniCleanup = startEating(host, { character: state.character, month: state.month, onFinish: amount => onMiniResult(gameName, amount), onExit });
   });
 }
 

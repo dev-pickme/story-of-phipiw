@@ -4,8 +4,8 @@ import { prepareCanvas } from '../canvas.js';
 
 const R = CONFIG.RUNNING;
 
-export function startRunning(host, { character, month, onFinish }) {
-  host.innerHTML = `<div class="minigame-wrap"><p class="hint">TAP LAYAR / SPACE untuk lompat · Kumpulkan 20 hati</p><div class="progress-track"><i></i></div><canvas width="${LOGICAL_W}" height="${LOGICAL_H}" aria-label="Running Game"></canvas><small class="status">❤ 0 · Nyawa ${R.LIVES}</small></div>`;
+export function startRunning(host, { character, month, onFinish, onExit = () => {} }) {
+  host.innerHTML = `<div class="minigame-wrap"><div class="minigame-top"><p class="hint">TAP LAYAR / SPACE untuk lompat · Kumpulkan 20 hati</p><button class="mini-exit secondary">KELUAR</button></div><div class="progress-track"><i></i></div><canvas width="${LOGICAL_W}" height="${LOGICAL_H}" aria-label="Running Game"></canvas><small class="status">❤ 0 · Nyawa ${R.LIVES}</small></div>`;
   const canvas = host.querySelector('canvas');
   const ctx = prepareCanvas(canvas);
   const progress = host.querySelector('.progress-track i');
@@ -52,6 +52,15 @@ export function startRunning(host, { character, month, onFinish }) {
     canvas.removeEventListener('pointerdown', jump);
     document.removeEventListener('keydown', onKey);
     onFinish(lives <= 0 ? Math.floor(love * 0.5) : love);
+  }
+
+  function exit() {
+    if (!active) return;
+    active = false;
+    cancelAnimationFrame(frameId);
+    canvas.removeEventListener('pointerdown', jump);
+    document.removeEventListener('keydown', onKey);
+    onExit();
   }
 
   function draw(now) {
@@ -118,6 +127,7 @@ export function startRunning(host, { character, month, onFinish }) {
   }
 
   canvas.addEventListener('pointerdown', jump);
+  host.querySelector('.mini-exit').onclick = exit;
   document.addEventListener('keydown', onKey);
   frameId = requestAnimationFrame(draw);
   return () => {

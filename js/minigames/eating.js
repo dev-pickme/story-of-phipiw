@@ -4,8 +4,8 @@ import { prepareCanvas } from '../canvas.js';
 
 const E = CONFIG.EATING;
 
-export function startEating(host, { character, month, onFinish }) {
-  host.innerHTML = `<div class="minigame-wrap"><p class="hint">TAP / SPACE saat makanan di zona hijau. Hindari sambal!</p><div class="progress-track"><i></i></div><canvas width="${LOGICAL_W}" height="${LOGICAL_H}" aria-label="Eating Game"></canvas><small class="status">❤ 0 · Item 0/${E.LOVE_ITEMS}</small></div>`;
+export function startEating(host, { character, month, onFinish, onExit = () => {} }) {
+  host.innerHTML = `<div class="minigame-wrap"><div class="minigame-top"><p class="hint">TAP / SPACE saat makanan di zona hijau. Hindari sambal!</p><button class="mini-exit secondary">KELUAR</button></div><div class="progress-track"><i></i></div><canvas width="${LOGICAL_W}" height="${LOGICAL_H}" aria-label="Eating Game"></canvas><small class="status">❤ 0 · Item 0/${E.LOVE_ITEMS}</small></div>`;
   const canvas = host.querySelector('canvas');
   const ctx = prepareCanvas(canvas);
   const progress = host.querySelector('.progress-track i');
@@ -54,6 +54,15 @@ export function startEating(host, { character, month, onFinish }) {
     onFinish(love);
   }
 
+  function exit() {
+    if (!active) return;
+    active = false;
+    cancelAnimationFrame(frameId);
+    canvas.removeEventListener('pointerdown', action);
+    document.removeEventListener('keydown', onKey);
+    onExit();
+  }
+
   function draw(now) {
     if (!active) return;
     const delta = Math.min(100, now - previous);
@@ -97,6 +106,7 @@ export function startEating(host, { character, month, onFinish }) {
   }
 
   canvas.addEventListener('pointerdown', action);
+  host.querySelector('.mini-exit').onclick = exit;
   document.addEventListener('keydown', onKey);
   frameId = requestAnimationFrame(draw);
   return () => {
