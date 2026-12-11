@@ -251,15 +251,15 @@ function startWork() {
   state.day = DAY_NAMES[state.workDay || 0].toLowerCase();
   let workScreen = showWork(host, state.character, state.workDay, openPauseMenu);
   setupHud();
-  let elapsed = 0;
+  let elapsed = state.workDay * CONFIG.WORK_DAY_DURATION_MS;
   let holdElapsed = 0;
   let moneyElapsed = state.workPaidToday ? CONFIG.MONEY_COUNTUP_MS : 0;
   const fromMoney = state.workPaidToday ? state.money : state.money;
   let last = performance.now();
   let phase = state.workPaidToday ? 'payout' : 'work';
 
-  if (state.workPaidToday) workScreen.label('Gaji hari ini sudah dibayar.');
-  else workScreen.label('Bekerja...');
+  if (state.workPaidToday) workScreen.label('Gaji pekan ini sudah dibayar.');
+  else workScreen.label('Bekerja Senin sampai Jumat...');
 
   function paidToday() {
     if (state.workPaidToday) return;
@@ -269,12 +269,16 @@ function startWork() {
     state.lifetimeMoney += salary;
     state.workPaidToday = true;
     moneyElapsed = 0;
-    workScreen.label(`Gaji hari ini +Rp${salary.toLocaleString('id-ID')}`);
+    workScreen.label(`Jumat · Gaji pekan ini +Rp${salary.toLocaleString('id-ID')}`);
     workScreen.coin();
-    toast(`Gaji hari ini +Rp${salary.toLocaleString('id-ID')}`);
+    toast(`GAJIAN JUMAT · +Rp${salary.toLocaleString('id-ID')}`);
     playSfx('coin');
     persist();
     workScreen.oldMoney = oldMoney;
+    state.workDay = CONFIG.WORK_DAYS - 1;
+    state.day = 'jumat';
+    persist();
+    showHUD(state);
     phase = 'payout';
   }
 
@@ -309,9 +313,13 @@ function startWork() {
     last = now;
     if (!window.__phipiwPaused && !document.hidden) {
       if (phase === 'work') {
-        elapsed = Math.min(CONFIG.WORK_DAY_DURATION_MS, elapsed + delta);
-        workScreen.progress(elapsed / CONFIG.WORK_DAY_DURATION_MS);
-        if (elapsed >= CONFIG.WORK_DAY_DURATION_MS) paidToday();
+        const weekDuration = CONFIG.WORK_DAY_DURATION_MS * CONFIG.WORK_DAYS;
+        elapsed = Math.min(weekDuration, elapsed + delta);
+        state.workDay = Math.min(CONFIG.WORK_DAYS - 1, Math.floor(elapsed / CONFIG.WORK_DAY_DURATION_MS));
+        state.day = DAY_NAMES[state.workDay].toLowerCase();
+        workScreen.progress(elapsed / weekDuration);
+        showHUD(state);
+        if (elapsed >= weekDuration) paidToday();
       } else if (phase === 'payout') {
         holdElapsed += delta;
         moneyElapsed = Math.min(CONFIG.MONEY_COUNTUP_MS, moneyElapsed + delta);
