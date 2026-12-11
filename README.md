@@ -14,9 +14,7 @@ Lalu buka `http://127.0.0.1:4173` di browser ChatGPT. Launcher memakai Node bawa
 
 ## Alur GitHub dan Vercel
 
-Setiap perubahan dikerjakan pada branch baru `codex/<nama-tugas>` dari `main`, lalu branch dikirim ke `origin`. Perintah `/deploy` di chat ini berarti membuat deployment Preview dari branch aktif di Vercel. Produksi hanya dilakukan jika diminta secara eksplisit. Repository GitHub dan project Vercel perlu ditautkan sebelum branch dapat dikirim dan deployment otomatis dapat dibangun.
-
-Untuk membuat repository GitHub privat, autentikasi GitHub CLI lalu jalankan `gh auth login` dan `./setup-github.ps1`. Lihat [GITHUB_SETUP.md](GITHUB_SETUP.md) untuk status dan detailnya.
+Remote GitHub: `https://github.com/dev-pickme/story-of-phipiw.git`, dengan `main` sebagai branch dasar. Setiap perubahan dikerjakan di branch baru `codex/<nama-tugas>` dan dikirim ke `origin`; jangan mengubah `main` langsung. Integrasi Vercel yang sudah terhubung membuat Preview otomatis ketika branch dikirim. `/deploy` di chat ini meminta deployment Preview untuk branch aktif; produksi hanya dilakukan jika diminta secara eksplisit.
 
 ## Mengubah konfigurasi
 
