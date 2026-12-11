@@ -16,6 +16,8 @@ Lalu buka `http://127.0.0.1:4173` di browser ChatGPT. Launcher memakai Node bawa
 
 Setiap perubahan dikerjakan pada branch baru `codex/<nama-tugas>` dari `main`, lalu branch dikirim ke `origin`. Perintah `/deploy` di chat ini berarti membuat deployment Preview dari branch aktif di Vercel. Produksi hanya dilakukan jika diminta secara eksplisit. Repository GitHub dan project Vercel perlu ditautkan sebelum branch dapat dikirim dan deployment otomatis dapat dibangun.
 
+Untuk membuat repository GitHub privat, autentikasi GitHub CLI lalu jalankan `gh auth login` dan `./setup-github.ps1`. Lihat [GITHUB_SETUP.md](GITHUB_SETUP.md) untuk status dan detailnya.
+
 ## Mengubah konfigurasi
 
 Angka keseimbangan ada di [js/config.js](js/config.js): durasi dan kisaran gaji kerja, jumlah minggu, hadiah love Sabtu, paket Minggu, ambang level dan ending, serta kecepatan minigame. `MAX_LOVE_TOTAL` dihitung dari bulan, minggu, dan hadiah maksimum; nilai bawaan adalah 640.
