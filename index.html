@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2e8cf" />
+  <title>Story of PhiPiw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="game" class="game-shell">
+    <header id="hud" class="hud hidden">
+      <div id="calendar" class="calendar"></div>
+      <div class="hud-stats"><span id="money"></span><span id="love-count"></span></div>
+      <div class="relationship"><div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="27"/><circle id="ring-progress" class="ring-progress" cx="32" cy="32" r="27"/></svg><img id="target-portrait" alt="" /></div><div><b id="level-name"></b><small id="level-number"></small></div></div>
+      <button id="pause-button" class="icon-button" aria-label="Jeda">Ⅱ</button>
+    </header>
+    <section id="scene" class="scene" aria-live="polite"></section>
+    <footer class="footer"><span>STORY OF PHIPIW</span><button id="mute-button" class="mute-button">♪ AKTIF</button></footer>
+    <aside id="debug" class="debug hidden"></aside>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

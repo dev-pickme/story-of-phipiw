@@ -1,0 +1,2 @@
+import {TUTORIAL} from '../data/script.js';
+export function showTutorial(host,done,index=0){if(index>=TUTORIAL.length){done();return}const [title,text]=TUTORIAL[index];host.innerHTML=`<div class="tutorial-screen"><div class="panel"><small>PANDUAN ${index+1}/3</small><h2>${title}</h2><p>${text}</p><button class="next">${index===TUTORIAL.length-1?'MULAI CERITA':'LANJUT'}</button></div></div>`;host.querySelector('.next').onclick=()=>showTutorial(host,done,index+1)}
