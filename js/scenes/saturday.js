@@ -1,4 +1,5 @@
-export function showSaturday(host, choose) {
-  host.innerHTML = `<div class="screen-content"><div><small>SABTU · JALAN BARENG</small><h2>PILIH KEGIATAN</h2></div><div class="game-cards"><button class="game-card green" data-game="running">🏃 RUNNING GAME<small>Lari di jalan Jakarta, ambil 20 hati.</small></button><button class="game-card" data-game="eating">🍢 EATING GAME<small>Ambil makanan favorit dan hindari perangkap.</small></button></div><small>Hanya satu minigame tiap Sabtu.</small></div>`;
+export function showSaturday(host, choose, played = 0) {
+  const remaining = Math.max(0, 2 - played);
+  host.innerHTML = `<div class="screen-content classic-screen"><div><small>SABTU · GBK</small><h2>WAKTUNYA BERSAMA</h2><p>${remaining ? `${remaining} minigame tersisa hari ini` : 'Semua minigame hari ini selesai. Besok pilih love dengan uang.'}</p></div><div class="game-cards"><button class="game-card green" data-game="running" ${remaining ? '' : 'disabled'}>01 · LARI<small>Kejar jarak terbaik dan kumpulkan love.</small></button><button class="game-card" data-game="eating" ${remaining ? '' : 'disabled'}>02 · MAKAN<small>Pilih makanan tepat untuk mendapatkan love.</small></button></div><small>Love menaikkan level hubungan.</small></div>`;
   host.querySelectorAll('[data-game]').forEach(button => { button.onclick = () => choose(button.dataset.game); });
 }

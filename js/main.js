@@ -343,11 +343,12 @@ function renderSaturday() {
   state.day = 'sabtu';
   persist();
   setupHud();
-  showSaturday(host, runGame);
+  showSaturday(host, runGame, state.history.filter(entry => entry.month === state.month && entry.week === state.week && entry.game).length);
 }
 
 function runGame(gameName) {
-  if (state.weekDone || state.phase === 'minigame') return;
+  const gamesPlayed = state.history.filter(entry => entry.month === state.month && entry.week === state.week && entry.game).length;
+  if (gamesPlayed >= CONFIG.SATURDAY_GAMES_PER_DAY || state.phase === 'minigame' || (gameName === 'running' && state.history.some(entry => entry.month === state.month && entry.week === state.week && entry.game === 'running')) || (gameName === 'eating' && state.history.some(entry => entry.month === state.month && entry.week === state.week && entry.game === 'eating'))) return;
   unlockAudio();
   state.phase = 'minigame';
   persist();
@@ -384,8 +385,8 @@ function showCountdown(gameName, done) {
 
 function onMiniResult(gameName, raw) {
   miniCleanup = null;
-  if (state.weekDone) return;
-  state.weekDone = true;
+  const gamesPlayed = state.history.filter(entry => entry.month === state.month && entry.week === state.week && entry.game).length;
+  if (gamesPlayed >= CONFIG.SATURDAY_GAMES_PER_DAY) return;
   const earned = Math.min(CONFIG.SATURDAY_MAX_LOVE, Math.max(0, raw));
   const oldLevel = levelFor(state);
   addLove(state, earned);
@@ -397,10 +398,12 @@ function onMiniResult(gameName, raw) {
   showHUD(state);
   playScene(state.storyId, { vars, onComplete: () => {
     state.storyId = null;
-    state.phase = 'sunday';
+    state.phase = 'saturday';
     state.levelPending = newLevel > oldLevel ? newLevel : 0;
     persist();
-    renderSunday();
+    const totalGames = state.history.filter(entry => entry.month === state.month && entry.week === state.week && entry.game).length;
+    if (totalGames >= CONFIG.SATURDAY_GAMES_PER_DAY) renderSunday();
+    else renderSaturday();
   } });
 }
 
@@ -414,12 +417,13 @@ function renderSunday() {
 }
 
 function choosePack(id) {
-  const lastEntry = [...state.history].reverse().find(entry => entry.month === state.month && entry.week === state.week);
-  if (state.weekDone && lastEntry?.pack !== null && lastEntry?.pack !== undefined) return;
+  const lastEntry = [...state.history].reverse().find(entry => entry.month === state.month && entry.week === state.week && entry.game === null);
+  if (lastEntry) return;
   const oldLevel = levelFor(state);
   let love = 0;
   let packId = null;
-  if (id !== 'none') {
+  if (!id || id === 'none') return;
+  {
     const pack = CONFIG.SUNDAY_PACKS.find(item => item.id === id);
     if (!pack || state.money < pack.price) return;
     state.money -= pack.price;
@@ -429,7 +433,7 @@ function choosePack(id) {
   addLove(state, love);
   const current = [...state.history].reverse().find(entry => entry.month === state.month && entry.week === state.week);
   if (current) current.pack = packId;
-  else state.history.push({ month: state.month, week: state.week, game: null, earned: 0, grade: null, pack: packId });
+  else state.history.push({ month: state.month, week: state.week, game: null, earned: love, grade: null, pack: packId });
   state.day = 'senin';
   state.phase = 'story';
   state.weekDone = true;
@@ -438,13 +442,23 @@ function choosePack(id) {
   state.storyId = `sunday_${packId || 'none'}`;
   persist();
   showHUD(state);
-  playScene(state.storyId, { vars, onComplete: afterSunday });
+  playScene(state.storyId, { vars, onComplete: () => {
+    if (state.pendingLevel > 0) {
+      const level = state.pendingLevel;
+      state.pendingLevel = 0;
+      state.phase = 'story';
+      state.storyId = `levelup_${level}`;
+      persist();
+      playScene(state.storyId, { vars, onComplete: afterSunday });
+    } else afterSunday();
+  } });
 }
 
 function afterSunday() {
   state.storyId = null;
   const level = state.pendingLevel || 0;
   state.pendingLevel = 0;
+  if (state.month >= CONFIG.TOTAL_MONTHS && state.week >= CONFIG.WEEKS_PER_MONTH) { finishGame(); return; }
   advanceWeek();
   persist();
   if (level > 0) {

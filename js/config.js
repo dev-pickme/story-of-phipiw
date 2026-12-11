@@ -2,9 +2,9 @@
 export const LOGICAL_W = 320;
 export const LOGICAL_H = 180;
 export const CONFIG = {
-  SAVE_KEY: 'phipiw_save_v1',
+  SAVE_KEY: 'phipiw_save_v2',
   SETTINGS_KEY: 'phipiw_settings_v1',
-  VERSION: 1,
+  VERSION: 2,
   TOTAL_MONTHS: 5,
   WEEKS_PER_MONTH: 4,
   WORK_DAYS: 5,
@@ -15,12 +15,13 @@ export const CONFIG = {
   SALARY_PAYOUT_HOLD_MS: 1200,
   MONEY_COUNTUP_MS: 500,
   SATURDAY_MAX_LOVE: 20,
+  SATURDAY_GAMES_PER_DAY: 2,
   SUNDAY_PACKS: [
     { id: 'kecil', name: 'Kopi Gerobak', price: 50000, love: 3 },
     { id: 'sedang', name: 'Nonton Bioskop', price: 100000, love: 7 },
     { id: 'besar', name: 'Makan Malam Rooftop', price: 150000, love: 12 },
   ],
-  LEVEL_THRESHOLDS: [0, 0.3, 0.5, 0.85],
+  LEVEL_THRESHOLDS: [0, 0.2, 0.45, 0.7],
   ENDING_THRESHOLDS: { happy: 0.85, gebetan: 0.5, teman: 0.3 },
   GRADE_THRESHOLDS: { S: 0.9, B: 0.6 },
   TYPEWRITER_MS: 30,
@@ -75,4 +76,4 @@ export const VOICE_EMOTION_SHIFT = {
 export const DAY_NAMES = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 export const SUNDAY_MAX_LOVE = Math.max(...CONFIG.SUNDAY_PACKS.map(pack => pack.love));
 export const MAX_LOVE_TOTAL = CONFIG.TOTAL_MONTHS * CONFIG.WEEKS_PER_MONTH
-  * (CONFIG.SATURDAY_MAX_LOVE + SUNDAY_MAX_LOVE);
+  * (CONFIG.SATURDAY_MAX_LOVE * CONFIG.SATURDAY_GAMES_PER_DAY + SUNDAY_MAX_LOVE);

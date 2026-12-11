@@ -9,6 +9,27 @@
   --shadow: 4px 4px 0 var(--ink);
 }
 
+/* Classic minimalist pixel UI */
+body { background:#17232b; }
+.game-shell { border:2px solid #252525; background:#e8dfc8; }
+.hud { background:#f4eedf; border-color:#252525; box-shadow:0 2px #b5aa91; }
+button { border:2px solid #252525; border-radius:0; background:#d9c78f; box-shadow:2px 2px #252525; }
+button.green { background:#9eaf91; }
+button.red { background:#b8756b; }
+button.secondary { background:#f4eedf; }
+.title-content { border:2px solid #252525; box-shadow:4px 4px #252525; background:rgba(248,244,231,.9); }
+.character-card { border:2px solid #252525; box-shadow:3px 3px #252525; }
+.panel, .dialog-box { border:2px solid #252525; box-shadow:3px 3px #252525; }
+.classic-screen .game-card, .pack { border:2px solid #252525; box-shadow:2px 2px #252525; background:#f4eedf; }
+.classic-screen h2 { letter-spacing:0; }
+.work-hud { background:#f4eedf; border-color:#252525; }
+.work-progress { border:2px solid #252525; background:#fffdf5; }
+.work-progress i { background:#879a79; }
+.work-days span { border:1px solid #252525; }
+.relationship .ring-progress { stroke:#ab6864; }
+.ring-track { stroke:#d3cbb8; }
+.footer { background:#f4eedf; border-color:#252525; }
+
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--ink); color: var(--ink); }
 body { display: grid; place-items: center; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); font-family: 'VT323', monospace; font-size: 20px; }

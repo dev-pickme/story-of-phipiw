@@ -18,7 +18,7 @@ Remote GitHub: `https://github.com/dev-pickme/story-of-phipiw.git`. Perubahan di
 
 ## Mengubah konfigurasi
 
-Angka keseimbangan ada di [js/config.js](js/config.js): durasi dan kisaran gaji kerja, jumlah minggu, hadiah love Sabtu, paket Minggu, ambang level dan ending, serta kecepatan minigame. `MAX_LOVE_TOTAL` dihitung dari bulan, minggu, dan hadiah maksimum; nilai bawaan adalah 640.
+Angka keseimbangan ada di [js/config.js](js/config.js): durasi dan kisaran gaji kerja, jumlah minggu, hadiah love Sabtu, paket Minggu, ambang level dan ending, serta kecepatan minigame. `MAX_LOVE_TOTAL` dihitung dari bulan, minggu, dua hadiah minigame Sabtu, dan hadiah maksimum Minggu; nilai bawaan adalah 1.040.
 
 ## Menambah dialog
 

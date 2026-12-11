@@ -15,10 +15,10 @@ export function showHUD(state, moneyValue = state.money) {
   const dayIndex = DAY_NAMES.findIndex(day => day.toLowerCase() === state.day);
   $('#calendar').textContent = `BULAN ${state.month} · MINGGU ${state.week} · ${DAY_NAMES[Math.max(0, dayIndex)]}`;
   $('#money').textContent = `Rp ${Number(moneyValue).toLocaleString('id-ID')}`;
-  $('#love-count').textContent = `❤ ${state.love} / ${MAX_LOVE_TOTAL}`;
+  $('#love-count').textContent = `♥ ${state.love} / ${MAX_LOVE_TOTAL} LOVE`;
   const level = levelFor(state);
   $('#level-name').textContent = ['', 'Kenalan', 'Teman', 'Gebetan', 'Pasangan'][level];
-  $('#level-number').textContent = `LEVEL ${level}`;
+  $('#level-number').textContent = `LV ${level} · LOVE XP`;
   const thresholds = CONFIG.LEVEL_THRESHOLDS;
   const ratio = state.love / MAX_LOVE_TOTAL;
   const start = thresholds[level - 1] ?? 0;

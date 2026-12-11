@@ -10,14 +10,14 @@ export function freshState() {
 
 export function loadState() {
   try {
-    const raw = localStorage.getItem(CONFIG.SAVE_KEY);
+    const raw = localStorage.getItem(CONFIG.SAVE_KEY) || localStorage.getItem('phipiw_save_v1');
     if (!raw) return null;
     const saved = JSON.parse(raw);
     if (saved.version !== CONFIG.VERSION || !Number.isFinite(saved.love) || !Array.isArray(saved.history)) {
       return { invalid: true };
     }
-    // Add new v1.1 fields while retaining v1.0 progress and version.
-    return { ...freshState(), ...saved, workPaidToday: saved.workPaidToday ?? false };
+    // Keep an existing save playable with the expanded weekly minigame loop.
+    return { ...freshState(), ...saved, version: CONFIG.VERSION, weekDone: false, workPaidToday: saved.workPaidToday ?? false };
   } catch {
     return { invalid: true };
   }
