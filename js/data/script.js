@@ -1,4 +1,15 @@
-const L=(speaker,text)=>({speaker,text});
+function inferEmotion(speaker, text) {
+ if (speaker === 'narrator' || speaker === 'sfx') return 'normal';
+ const value = text.toLowerCase();
+ if (/[?!]/.test(value) && /(kaget|serius|modus|kenapa|hah)/.test(value)) return 'surprised';
+ if (/(sedih|kelelahan|capek|kangen|kecewa|nggak jadi pulang)/.test(value)) return 'sad';
+ if (/(ketus|nabrak|sambal|mantan|stalking|terakhir)/.test(value)) return 'annoyed';
+ if (/(hahaha|bagus banget|senang|jago|sempurna|tertawa|suka)/.test(value)) return 'happy';
+ if (/(eh\.|salah tingkah|seumur hidup|perasaan|nggak keberatan|nanti aja)/.test(value)) return 'shy';
+ if (/(mikir|lupa|ragu|lima bulan|kenapa|mungkin)/.test(value)) return 'thinking';
+ return 'normal';
+}
+const L=(speaker,text,options={})=>({speaker,text,emotion:options.emotion||inferEmotion(speaker,text),...options});
 export const SCRIPT={
  prolog_p1:{bg:'skyline',lines:[L('narrator','Jakarta. Kota yang tidak pernah tidur, dan jarang memberi waktu untuk jatuh cinta.'),L('narrator','Sudah dua tahun {PLAYER} merantau di sini. Bangun, kerja, pulang, tidur. Ulangi.'),L('narrator','Sampai suatu sore yang basah di Halte Dukuh Atas.')]},
  prolog_p2:{bg:'halte',lines:[L('player','Hujan... saldo kartu habis... payung ketinggalan. Mantap. Hari yang sempurna.'),L('sfx','tit!'),L('target','Tap pakai kartuku dulu aja.'),L('player','Eh, nggak usah, aku bisa...'),L('target','Antrean di belakang kamu udah ngelihatin tuh.'),L('player','...Oke. Makasih banget. Aku utang satu tap ya.'),L('target','Dicatat. Utang satu tap, belum lunas.')]},
@@ -13,9 +24,29 @@ export const SCRIPT={
  result_eating_S:[{bg:'warung',lines:[L('target','Kamu hafal banget makanan kesukaanku. Jangan-jangan kamu stalking?'),L('player','Aku menyebutnya riset kuliner.') ]},{bg:'warung',lines:[L('target','Dua puluh hati! Kamu jago banget mainnya.'),L('player','Hadiahkan sate sebagai medali, dong.')]}],result_eating_B:[{bg:'warung',lines:[L('target','Hampir sempurna! Cuma tadi kamu kena sambal itu, hahaha.'),L('player','Sambalnya menyerang duluan.') ]},{bg:'warung',lines:[L('target','Lumayan! Lain kali kita tambah es doger buat penawar.'),L('player','Aku setuju dengan rencana itu.')]}],result_eating_C:[{bg:'warung',lines:[L('target','Itu sambal level setan, kenapa malah kamu pencet?! Nih, es doger buat pemulihan.'),L('player','Aku melihatnya terlambat!') ]},{bg:'warung',lines:[L('target','Wah, perangkapnya banyak juga. Perut aman?'),L('player','Aman. Harga diri sedikit lecet.')]}],
  sunday_none:{bg:'kafe',lines:[L('narrator','Minggu ini mereka beristirahat di kos masing-masing.'),L('player','Pesan singkat aja. Minggu depan kita jalan lagi, ya?'),L('target','Siap. Jangan lupa cicilan satu tapnya!')]},sunday_kecil:{bg:'kafe',lines:[L('narrator','Kopi gerobak mengepul di trotoar.'),L('target','Kopi sederhana begini paling enak diminum sambil ngobrol.'),L('player','Apalagi kalau ditemani orang yang tepat.') ]},sunday_sedang:{bg:'kafe',lines:[L('narrator','Lampu bioskop meredup. Mereka berebut popcorn.'),L('target','Kamu ambil popcorn terakhir!'),L('player','Kompensasi utang satu tap.')]},sunday_besar:{bg:'kafe',lines:[L('narrator','Lampu kota berkelip dari rooftop.'),L('target','Malam ini bagus banget. Makasih ya.'),L('player','Aku senang kamu suka.')]},
  levelup_2:{bg:'skyline',lines:[L('target','{PLAYER}? Eh, maksudku... {PLAYER}! Baru pertama manggil begitu.'),L('player','Nggak apa-apa. Kedengarannya akrab.'),L('narrator','Hubungan mereka tumbuh menjadi teman.') ]},levelup_3:{bg:'kafe',lines:[L('target','Kamu kalau senyum begitu bikin aku lupa mau ngomong apa.'),L('player','Lupa atau salah tingkah?'),L('target','Kita bahas makanan aja, yuk.'),L('narrator','Ada sesuatu yang mulai sulit disembunyikan.') ]},levelup_4:{bg:'kafe',lines:[L('target','Kalau kontrakku diperpanjang... kamu nggak keberatan?'),L('player','Aku malah berharap begitu.'),L('target','Oh. Bagus kalau begitu.'),L('narrator','Hati mereka semakin dekat.') ]},
- ending_happy:{bg:'stasiun',lines:[L('player','Ini. Bayar utang satu tap.'),L('target','Saldo sebanyak ini bukan bayar utang. Itu modus.'),L('target','Aku udah ngomong ke kantor. Proyeknya diperpanjang. Aku nggak jadi pulang.'),L('player','Berarti... aku boleh nyicil utangnya seumur hidup?'),L('target','Boleh. Bunganya dihitung nanti.'),L('narrator','Satu tahun kemudian. Di pesta pernikahan Betawi, keluarga Jakarta dan Yogyakarta bersatu di bawah gerbang ondel-ondel.'),L('narrator','Dua orang asing yang bertemu karena satu tap di halte hujan. TAMAT: Cinta Satu Tap.') ]},
+ ending_happy:{bg:'stasiun',lines:[L('player','Ini. Bayar utang satu tap.'),L('target','Saldo sebanyak ini bukan bayar utang. Itu modus.'),L('target','Aku udah ngomong ke kantor. Proyeknya diperpanjang. Aku nggak jadi pulang.'),L('player','Berarti... aku boleh nyicil utangnya seumur hidup?'),L('target','Boleh. Bunganya dihitung nanti.'),L('narrator','Satu tahun kemudian. Di pesta pernikahan Betawi, keluarga Jakarta dan Yogyakarta bersatu di bawah gerbang ondel-ondel.',{outfit:'wedding'}),L('narrator','Dua orang asing yang bertemu karena satu tap di halte hujan. TAMAT: Cinta Satu Tap.') ]},
  ending_gebetan:{bg:'stasiun',lines:[L('target','Sebenernya aku... eh. Nanti aja deh.'),L('sfx','Pengumuman kereta berbunyi.'),L('target','Nanti aku kabarin ya. Janji.'),L('narrator','{TARGET} naik kereta dan melambai. {PLAYER} menggenggam kartu yang belum sempat dikembalikan.'),L('narrator','Tak ada kata jadian, tak ada kata selesai. Hanya sedang mengetik yang tak kunjung jadi pesan. TAMAT: Gebetan.') ]},
  ending_teman:{bg:'stasiun',lines:[L('target','Kalau ke Jogja, kabarin ya! Aku traktir gudeg.'),L('player','Siap! Utang satu tapnya... anggap lunas aja deh.'),L('narrator','Mereka tos, tertawa, lalu melambai. Tak semua cerita harus menjadi cinta.'),L('narrator','Sebagian cukup jadi kenangan yang menyenangkan. TAMAT: Sebatas Teman.') ]},
  ending_kenalan:{bg:'stasiun',lines:[L('target','Eh, kamu... yang waktu itu di halte, kan? Maaf, namanya siapa ya?'),L('player','...{PLAYER}.'),L('target','Oh iya! Oke, hati-hati ya, {PLAYER}.'),L('narrator','{TARGET} naik kereta tanpa menoleh lagi.'),L('narrator','Utang satu tap tidak pernah ditagih, dan tidak pernah dibayar. TAMAT: Cuma Kenalan.') ]}
 };
 export const TUTORIAL=[['Siklus mingguan','Senin sampai Jumat kamu bekerja. Sabtu pilih satu minigame. Minggu bisa memilih satu hari spesial.'],['Uang dan love','Kerja menambah uang. Minigame dan paket Minggu menambah love. Maksimum total love adalah 640.'],['Hubungan','Ring menunjukkan perkembangan hubungan. Keputusanmu di 20 minggu akan menentukan akhir cerita.']];
+
+const twoCharacterStage={player:'left',target:'right',outfit:'casual'};
+const stageForScene=(id)=>{
+ if(id==='prolog_p1')return{player:false,target:false,outfit:'casual'};
+ if(id==='prolog_p2')return{player:'left',target:'right',outfit:'casual'};
+ if(id==='prolog_p4')return{player:'center',target:false,outfit:'casual'};
+ return{...twoCharacterStage};
+};
+for(const [id,value] of Object.entries(SCRIPT)){
+ const variants=Array.isArray(value)?value:[value];
+ for(const scene of variants){
+  scene.stage=stageForScene(id);
+  for(const line of scene.lines){
+   if(id==='prolog_p2'&&line.speaker==='target'&&line.text.startsWith('Tap pakai kartuku'))line.enter=true;
+   if(id==='prolog_p3'&&line.speaker==='target'&&line.text.startsWith('Busku udah dateng'))line.exit=true;
+   if((id==='ending_gebetan'&&line.speaker==='target'&&line.text.startsWith('Nanti aku kabarin'))||(id==='ending_kenalan'&&line.speaker==='target'&&line.text.startsWith('Oh iya!')))line.exit=true;
+   if((id==='prolog_p3'&&line.speaker==='player'&&line.text.startsWith('Baru kenal'))||(id==='prolog_p4'&&line.speaker==='player'))line.thought=true;
+  }
+ }
+}

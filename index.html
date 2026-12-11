@@ -13,15 +13,16 @@
 <body>
   <main id="game" class="game-shell">
     <header id="hud" class="hud hidden">
+      <div id="money" class="money-stat"></div>
       <div id="calendar" class="calendar"></div>
-      <div class="hud-stats"><span id="money"></span><span id="love-count"></span></div>
-      <div class="relationship"><div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="27"/><circle id="ring-progress" class="ring-progress" cx="32" cy="32" r="27"/></svg><img id="target-portrait" alt="" /></div><div><b id="level-name"></b><small id="level-number"></small></div></div>
-      <button id="pause-button" class="icon-button" aria-label="Jeda">Ⅱ</button>
+      <div class="relationship"><div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="27"/><circle id="ring-progress" class="ring-progress" cx="32" cy="32" r="27"/></svg><span class="ring-heart">♥</span></div><div><b id="level-name"></b><small id="level-number"></small><small id="love-count"></small></div></div>
+      <div class="hud-controls"><button id="pause-button" class="icon-button" aria-label="Jeda">Ⅱ</button><button id="mute-button" class="icon-button" aria-label="Suara">🔊</button><button id="fullscreen-button" class="icon-button" aria-label="Layar penuh">⛶</button></div>
     </header>
     <section id="scene" class="scene" aria-live="polite"></section>
-    <footer class="footer"><span>STORY OF PHIPIW</span><button id="mute-button" class="mute-button">♪ AKTIF</button></footer>
+    <footer class="footer"><span>STORY OF PHIPIW</span><div><button id="title-mute-button" class="mute-button" aria-label="Mute suara">🔊</button><button id="title-fullscreen-button" class="mute-button" aria-label="Layar penuh">⛶ LAYAR PENUH</button></div></footer>
     <aside id="debug" class="debug hidden"></aside>
   </main>
+  <div id="rotate-overlay" class="rotate-overlay hidden" aria-live="polite"><div class="phone-pixel">▯</div><h2>Putar perangkat ke mode horizontal</h2><p>Story of PhiPiw dimainkan dengan layar lebar.</p></div>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

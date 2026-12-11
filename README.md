@@ -26,6 +26,9 @@ Tambahkan scene pada objek `SCRIPT` di [js/data/script.js](js/data/script.js). S
 
 ## Catatan implementasi
 
+- Tampilan game memakai bidang logis 320×180 (16:9) dengan penskalaan terpusat; perangkat portrait menampilkan instruksi rotasi dan menjeda permainan. Tombol layar penuh mencoba mengunci orientasi landscape bila browser mendukung.
+- Dialog ditampilkan di atas panggung canvas. Karakter pembicara diperbesar, ekspresinya mengikuti baris naskah, dan dialog memakai blip suara sintetis yang dapat dimute atau diatur volumenya dari menu jeda.
+- Hari kerja berlangsung 5 detik per hari. Gaji acak dibayarkan sekali setelah hari selesai; progres waktu berhenti saat permainan dijeda, tab tersembunyi, atau perangkat portrait.
 - Sprite dan portrait Phi/Piw memakai aset dari `character_sprites/` pada pemilihan karakter, HUD, dialog, layar kerja, Running Game, dan Eating Game.
 - Latar kota, halte, kantor, warung, kafe, dan stasiun menggunakan ilustrasi CSS sederhana; canvas minigame juga berupa gambar pixel sederhana.
 - Minigame Running menggunakan jalur deterministik dengan 20 hati; Eating memakai 20 item favorit dan jumlah perangkap acak sesuai konfigurasi.
